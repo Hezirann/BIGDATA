@@ -6,7 +6,7 @@ Project ini mengembangkan dua pendekatan pengolahan data, yaitu **Extract, Trans
 
 ---
 
-## 1. Gambaran Umum Project
+## 1. Gambaran Umum
 
 Project ini bertujuan untuk:
 - Membangun pipeline ETL menggunakan Python dan Pandas.
