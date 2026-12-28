@@ -52,7 +52,3 @@ nama file diawali nama kota (`delhi_2020.csv`, `bombay.csv`) yang ada di sumber 
 - ELT melewati file yang identik (nama + isi) dengan yang pernah dimuat, jadi mengunggah ulang versi lama
   tidak menimpa koreksi yang lebih baru.
 - Kolom baru pada tabel ETL yang sudah ada perlu `ALTER TABLE`.
-
-## Pengakuan penggunaan AI
-Kode dan draf dokumentasi proyek ini disusun dengan bantuan Claude (Anthropic). Sesuai panduan §12,
-sesuaikan pernyataan ini dan pastikan setiap anggota memahami seluruh kode.
