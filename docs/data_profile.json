@@ -1,0 +1,132 @@
+{
+ "rows": 783024,
+ "columns": 25,
+ "duplicated_full_rows_per_file": 11568,
+ "duplicated_key": 11568,
+ "period": [
+  "2009-01-01 00:00:00",
+  "2020-01-01 23:00:00"
+ ],
+ "columns_profile": [
+  {
+   "column": "maxtempC",
+   "dtype": "int64",
+   "missing_pct_before": 0.0,
+   "missing_pct_after": 0.0
+  },
+  {
+   "column": "mintempC",
+   "dtype": "int64",
+   "missing_pct_before": 0.0,
+   "missing_pct_after": 0.0
+  },
+  {
+   "column": "totalSnow_cm",
+   "dtype": "float64",
+   "missing_pct_before": 0.0,
+   "missing_pct_after": 0.0
+  },
+  {
+   "column": "sunHour",
+   "dtype": "float64",
+   "missing_pct_before": 0.0,
+   "missing_pct_after": 0.0
+  },
+  {
+   "column": "uvIndex",
+   "dtype": "int64",
+   "missing_pct_before": 0.0,
+   "missing_pct_after": 0.0
+  },
+  {
+   "column": "uvIndex.1",
+   "dtype": "int64",
+   "missing_pct_before": 0.0,
+   "missing_pct_after": 0.0
+  },
+  {
+   "column": "moon_illumination",
+   "dtype": "int64",
+   "missing_pct_before": 0.0,
+   "missing_pct_after": 0.0
+  },
+  {
+   "column": "DewPointC",
+   "dtype": "int64",
+   "missing_pct_before": 0.0,
+   "missing_pct_after": 0.0
+  },
+  {
+   "column": "FeelsLikeC",
+   "dtype": "int64",
+   "missing_pct_before": 0.0,
+   "missing_pct_after": 0.0
+  },
+  {
+   "column": "HeatIndexC",
+   "dtype": "int64",
+   "missing_pct_before": 0.0,
+   "missing_pct_after": 0.0
+  },
+  {
+   "column": "WindChillC",
+   "dtype": "int64",
+   "missing_pct_before": 0.0,
+   "missing_pct_after": 0.0
+  },
+  {
+   "column": "WindGustKmph",
+   "dtype": "int64",
+   "missing_pct_before": 0.0,
+   "missing_pct_after": 0.0
+  },
+  {
+   "column": "cloudcover",
+   "dtype": "int64",
+   "missing_pct_before": 0.0,
+   "missing_pct_after": 0.0
+  },
+  {
+   "column": "humidity",
+   "dtype": "float64",
+   "missing_pct_before": 1.0,
+   "missing_pct_after": 0.0
+  },
+  {
+   "column": "precipMM",
+   "dtype": "float64",
+   "missing_pct_before": 0.5,
+   "missing_pct_after": 0.0
+  },
+  {
+   "column": "pressure",
+   "dtype": "float64",
+   "missing_pct_before": 0.999,
+   "missing_pct_after": 0.0
+  },
+  {
+   "column": "tempC",
+   "dtype": "float64",
+   "missing_pct_before": 0.999,
+   "missing_pct_after": 0.0
+  },
+  {
+   "column": "visibility",
+   "dtype": "float64",
+   "missing_pct_before": 0.999,
+   "missing_pct_after": 0.0
+  },
+  {
+   "column": "winddirDegree",
+   "dtype": "int64",
+   "missing_pct_before": 0.0,
+   "missing_pct_after": 0.0
+  },
+  {
+   "column": "windspeedKmph",
+   "dtype": "float64",
+   "missing_pct_before": 1.001,
+   "missing_pct_after": 0.0
+  }
+ ]
+}

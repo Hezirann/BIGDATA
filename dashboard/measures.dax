@@ -1,0 +1,29 @@
+-- Buat tabel baru (Modeling > New table)
+Tanggal = ADDCOLUMNS(CALENDAR(DATE(2009,1,1), DATE(YEAR(TODAY()),12,31)),
+    "Tahun", YEAR([Date]), "Bulan", FORMAT([Date],"MMM"), "NoBulan", MONTH([Date]))
+Kota = DISTINCT(UNION(VALUES('etl v_dashboard'[city_name]), VALUES('elt_mart v_dashboard'[city_name])))
+
+-- Measure ETL (nama tabel menyesuaikan nama di model Anda)
+ETL Suhu Rata2 = AVERAGE('etl v_dashboard'[temp_c])
+ETL Suhu Maks = MAX('etl v_dashboard'[temp_c])
+ETL Kelembapan = AVERAGE('etl v_dashboard'[humidity_pct])
+ETL Hujan per Kota = DIVIDE(SUM('etl v_dashboard'[precip_mm]), DISTINCTCOUNT('etl v_dashboard'[city_name]))
+ETL Jam Hujan % = DIVIDE(CALCULATE(COUNTROWS('etl v_dashboard'), 'etl v_dashboard'[is_rainy]=TRUE()), COUNTROWS('etl v_dashboard'))
+ETL Jam Panas Ekstrem = CALCULATE(COUNTROWS('etl v_dashboard'), 'etl v_dashboard'[is_extreme_heat]=TRUE()) + 0
+ETL Suhu vs Tahun Lalu = [ETL Suhu Rata2] - CALCULATE([ETL Suhu Rata2], SAMEPERIODLASTYEAR(Tanggal[Date]))
+ETL Baris = COUNTROWS('etl v_dashboard')
+
+-- Measure ELT: definisi identik
+ELT Suhu Rata2 = AVERAGE('elt_mart v_dashboard'[temp_c])
+ELT Suhu Maks = MAX('elt_mart v_dashboard'[temp_c])
+ELT Kelembapan = AVERAGE('elt_mart v_dashboard'[humidity_pct])
+ELT Hujan per Kota = DIVIDE(SUM('elt_mart v_dashboard'[precip_mm]), DISTINCTCOUNT('elt_mart v_dashboard'[city_name]))
+ELT Jam Hujan % = DIVIDE(CALCULATE(COUNTROWS('elt_mart v_dashboard'), 'elt_mart v_dashboard'[is_rainy]=TRUE()), COUNTROWS('elt_mart v_dashboard'))
+ELT Jam Panas Ekstrem = CALCULATE(COUNTROWS('elt_mart v_dashboard'), 'elt_mart v_dashboard'[is_extreme_heat]=TRUE()) + 0
+ELT Suhu vs Tahun Lalu = [ELT Suhu Rata2] - CALCULATE([ELT Suhu Rata2], SAMEPERIODLASTYEAR(Tanggal[Date]))
+ELT Baris = COUNTROWS('elt_mart v_dashboard')
+
+-- Kesamaan hasil (halaman 3)
+Selisih Baris = [ETL Baris] - [ELT Baris]
+Selisih Suhu % = DIVIDE(ABS([ETL Suhu Rata2]-[ELT Suhu Rata2]), [ETL Suhu Rata2])
+Selisih Hujan % = DIVIDE(ABS([ETL Hujan per Kota]-[ELT Hujan per Kota]), [ETL Hujan per Kota])

@@ -1,0 +1,30 @@
+
+# Environment dan rahasia
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Editor
+.vscode/
+
+# Dataset dan file mentah
+archive*.zip
+data/incoming/*
+data/raw/*
+data/processed/*
+data/original/
+data/demo/
+!data/**/.gitkeep
+
+# Log dan file sementara
+logs/*.csv
+*.log
+*.tmp
+
+# File Power BI sementara
+*.pbix~
+
+# Cache
+.streamlit/secrets.toml

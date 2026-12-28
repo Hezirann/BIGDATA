@@ -1,0 +1,10 @@
+{
+  "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "logical_cpu": 12,
+  "ram_gb": 8.0,
+  "os": "Windows-10-10.0.22631-SP0",
+  "python": "3.11.9",
+  "postgresql": "16.16",
+  "shared_buffers": "128MB",
+  "work_mem": "4MB"
+}

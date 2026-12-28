@@ -1,0 +1,19 @@
+configfile: pytest.ini
+testpaths: tests
+plugins: platformdirs-4.13.0, anyio-4.16.0
+collecting ... collected 12 items
+
+tests/test_pipeline.py::test_upload_rejects_bad_files PASSED             [  8%]
+tests/test_pipeline.py::test_extract_keeps_raw_bytes PASSED              [ 16%]
+tests/test_pipeline.py::test_transform_dedup_impute PASSED               [ 25%]
+tests/test_pipeline.py::test_validation_detects_violation PASSED         [ 33%]
+tests/test_pipeline.py::test_load_idempotent_and_new_data[ETL-etl.fact_weather] PASSED [ 41%]
+tests/test_pipeline.py::test_load_idempotent_and_new_data[ELT-elt_mart.weather_hourly] PASSED [ 50%]
+tests/test_pipeline.py::test_bad_data_is_not_loaded[ETL] PASSED          [ 58%]
+tests/test_pipeline.py::test_bad_data_is_not_loaded[ELT] PASSED          [ 66%]
+tests/test_pipeline.py::test_etl_and_elt_agree PASSED                    [ 75%]
+tests/test_pipeline.py::test_multi_file_batch[ETL] PASSED                [ 83%]
+tests/test_pipeline.py::test_multi_file_batch[ELT] PASSED                [ 91%]
+tests/test_ui.py::test_run_button_executes_both_pipelines PASSED         [100%]
+
+============================= 12 passed in 18.91s ==============================
