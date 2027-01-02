@@ -27,10 +27,18 @@ CITY_ALIAS = {"bombay": "Mumbai", "bengaluru": "Bengaluru", "bangalore": "Bengal
 
 def database_url() -> str:
     url = os.getenv("DATABASE_URL")
-    if not url:
-        raise RuntimeError("DATABASE_URL belum diisi. Salin .env.example menjadi .env.")
-    return url
 
+    if not url:
+        try:
+            import streamlit as st
+            url = st.secrets.get("DATABASE_URL")
+        except Exception:
+            url = None
+
+    if not url:
+        raise RuntimeError("DATABASE_URL belum dikonfigurasi.")
+
+    return url
 
 def city_from_filename(name: str) -> str:
     """'data/bombay_2020.csv' -> 'Mumbai'. Nama kota = bagian sebelum '_' pertama."""
